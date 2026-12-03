@@ -8,8 +8,8 @@ import { AnimatedCounter } from "@/components/AnimatedCounter";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "sobre", label: "Quem Somos" },
   { id: "servicos", label: "Serviços" },
+  { id: "sobre", label: "Quem Somos" },
   { id: "galeria", label: "Galeria" },
   { id: "depoimentos", label: "Depoimentos" },
   { id: "contato", label: "Localização" },
@@ -137,28 +137,49 @@ function Index() {
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition-colors hover:border-brand-yellow hover:text-brand-yellow md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 text-white transition-all duration-500 ease-out-expo hover:scale-105 hover:border-brand-yellow hover:text-brand-yellow active:scale-95 motion-reduce:transition-none md:hidden"
         >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          <span className="relative flex h-[18px] w-[18px] items-center justify-center">
+            <Menu
+              aria-hidden="true"
+              size={18}
+              className={`absolute transition-all duration-500 ease-out-expo motion-reduce:transition-none ${
+                menuOpen ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
+              }`}
+            />
+            <X
+              aria-hidden="true"
+              size={18}
+              className={`absolute transition-all duration-500 ease-out-expo motion-reduce:transition-none ${
+                menuOpen ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"
+              }`}
+            />
+          </span>
         </button>
 
         {/* Mobile drawer */}
         <div
-          className={`absolute left-0 right-0 top-full origin-top border-b border-white/10 bg-dark transition-all duration-300 md:hidden ${
-            menuOpen ? "scale-y-100 opacity-100" : "pointer-events-none scale-y-95 opacity-0"
+          className={`absolute left-0 right-0 top-full origin-top overflow-hidden rounded-b-2xl border-b border-white/10 bg-dark transition-all duration-500 ease-out-expo motion-reduce:transition-none md:hidden ${
+            menuOpen
+              ? "translate-y-0 scale-y-100 opacity-100"
+              : "pointer-events-none -translate-y-2 scale-y-95 opacity-0"
           }`}
         >
           <div className="flex flex-col font-mono text-xs uppercase tracking-wide">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.map((item, index) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className={`border-t border-white/5 px-6 py-4 transition-colors ${
+                  style={{ transitionDelay: menuOpen ? `${index * 45}ms` : "0ms" }}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`border-t border-white/5 px-6 py-4 transition-all duration-400 ease-out-expo motion-reduce:transition-none ${
+                    menuOpen ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
+                  } ${
                     isActive
-                      ? "bg-brand-red text-white"
+                      ? "bg-white/5 text-brand-yellow"
                       : "text-white/80 hover:bg-white/5 hover:text-brand-yellow"
                   }`}
                 >
@@ -207,7 +228,7 @@ function Index() {
                 href="https://wa.me/5519974157565"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-center text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0"
+                className="animate-cta-pulse group relative overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-center text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
                 <span className="relative">Fale pelo WhatsApp</span>
@@ -248,7 +269,7 @@ function Index() {
             href="https://wa.me/5519974157565"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-block overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0"
+            className="animate-cta-pulse group relative inline-block overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0"
           >
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
             <span className="relative">Fale Conosco no WhatsApp</span>
@@ -510,7 +531,7 @@ function Index() {
                 href="https://wa.me/5519974157565"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative mb-6 inline-flex w-full justify-center overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0 sm:w-auto"
+                className="animate-cta-pulse group relative mb-6 inline-flex w-full justify-center overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0 sm:w-auto"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
                 <span className="relative">Chamar no WhatsApp</span>
@@ -624,7 +645,7 @@ function Index() {
                 href="https://wa.me/5519974157565"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-center text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0"
+                className="animate-cta-pulse group relative overflow-hidden rounded-xl bg-brand-red px-8 py-4 text-center text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)] active:translate-y-0"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
                 <span className="relative">Fale agora</span>

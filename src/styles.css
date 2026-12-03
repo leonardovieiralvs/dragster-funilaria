@@ -120,6 +120,28 @@
   animation: marquee 40s linear infinite;
 }
 
+@keyframes ctaPulse {
+  0%,
+  100% {
+    scale: 1;
+    filter: drop-shadow(0 0 0 rgb(220 38 38 / 0));
+  }
+  50% {
+    scale: 1.025;
+    filter: drop-shadow(0 0 8px rgb(220 38 38 / 0.35));
+  }
+}
+
+.animate-cta-pulse {
+  animation: ctaPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cta-pulse {
+    animation: none;
+  }
+}
+
 
 @layer base {
   * {

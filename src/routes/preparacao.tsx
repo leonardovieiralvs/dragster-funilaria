@@ -166,7 +166,7 @@ function Preparacao() {
             href="https://wa.me/5519974157565"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-xl bg-brand-red px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)]"
+            className="animate-cta-pulse inline-block rounded-xl bg-brand-red px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(220,38,38,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-12px_rgba(220,38,38,0.8)]"
           >
             Solicite um orçamento
           </a>
